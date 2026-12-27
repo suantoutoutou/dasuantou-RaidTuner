@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><UseAppHost>false</UseAppHost></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Mod/Suantou.RaidTuner.csproj"/></ItemGroup>
+</Project>

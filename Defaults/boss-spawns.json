@@ -1,0 +1,81 @@
+{
+  "bigmap": {
+    "bossBully": 100,
+    "bossKnight": 100,
+    "bossPartisan": 100,
+    "sectantPriest": 100
+  },
+  "factory4_day": {
+    "bossTagilla": 100
+  },
+  "factory4_night": {
+    "bossTagilla": 100,
+    "sectantPriest": 100
+  },
+  "interchange": {
+    "bossKilla": 100,
+    "bossTagilla": 100
+  },
+  "laboratory": {},
+  "lighthouse": {
+    "bossKnight": 100,
+    "bossPartisan": 100,
+    "bossZryachiy": 100
+  },
+  "lighthouse2": {
+    "bossGluhar": 100
+  },
+  "rezervbase": {
+    "bossGluhar": 100
+  },
+  "shoreline": {
+    "bossKnight": 100,
+    "bossPartisan": 100,
+    "bossSanitar": 100,
+    "sectantPriest": 100
+  },
+  "tarkovstreets": {
+    "bossBoar": 100,
+    "bossKolontay": 100
+  },
+  "labyrinth": {
+    "bossKillaAgro": 100,
+    "bossTagillaAgro": 100
+  },
+  "terminal": {
+    "bossBully": 100,
+    "bossGluhar": 100,
+    "bossKilla": 100,
+    "bossSanitar": 100,
+    "bossTagilla": 100
+  },
+  "terminal_ui": {
+    "bossKilla": 100
+  },
+  "woods": {
+    "bossKnight": 100,
+    "bossKojaniy": 100,
+    "bossPartisan": 100,
+    "sectantPriest": 100
+  },
+  "sandbox": {},
+  "sandbox_start": {},
+  "sandbox_high": {
+    "bossKolontay": 100,
+    "sectantPriest": 100
+  },
+  "icebreaker": {
+    "bossBullyBlackDiv": 100,
+    "bossKnight": 100,
+    "bossWedge": 100
+  },
+  "laboratory_dark": {
+    "bossWedgeLab": 100
+  },
+  "factory_event": {
+    "infectedTagilla": 100
+  },
+  "laboratory_event": {
+    "infectedTagilla": 100
+  }
+}

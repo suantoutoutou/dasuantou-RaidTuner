@@ -1,0 +1,29 @@
+{
+  "Enabled": true,
+  "RaidTimeMinutes": 180,
+  "LooseLootFactor": 1.0,
+  "StaticLootFactor": 1.0,
+  "MapOverrides": {},
+  "EnableBossSpawnOverrides": true,
+  "BossLoot": {
+    "Enabled": true,
+    "TarCoin": {
+      "Enabled": true,
+      "Chance": 100,
+      "MinCount": 100,
+      "MaxCount": 100
+    },
+    "LegaMedal": {
+      "Enabled": true,
+      "Chance": 50,
+      "MinCount": 1,
+      "MaxCount": 1
+    },
+    "GPCoin": {
+      "Enabled": true,
+      "Chance": 100,
+      "MinCount": 10,
+      "MaxCount": 30
+    }
+  }
+}
