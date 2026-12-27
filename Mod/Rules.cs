@@ -13,6 +13,8 @@ internal record Settings(bool Enabled, int? RaidTimeMinutes, double LooseLootFac
 
 internal sealed class Rules
 {
+    // SPT uses seconds for BotStop. This cutoff is independent of the raid timer.
+    internal const int BotStopSeconds = 5400;
     internal static readonly Dictionary<string, string> Items = new()
     {
         ["LegaMedal"] = "6656560053eaaa7a23349c86",
@@ -77,6 +79,7 @@ internal sealed class Rules
         foreach (var (key,map) in all)
         {
             var local = overrides.GetValueOrDefault(key);
+            edits.Add(()=>map.BotStop=BotStopSeconds);
             if ((local?.RaidTimeMinutes ?? cfg.RaidTimeMinutes) is int minutes)
                 edits.Add(()=>{map.EscapeTimeLimit=minutes; map.EscapeTimeLimitCoop=minutes;
                     map.EscapeTimeLimitPVE=minutes; map.AveragePlayTime=minutes;});

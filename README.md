@@ -1,6 +1,8 @@
 # 蒜头战局调整器 · Raid Tuner 1.0.0
 
-[English](README.en.md) · [对应源码](https://github.com/suantoutoutou/dasuantou-RaidTuner/tree/v1.0.0) · [许可](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+**[下载玩家包 v1.0.0](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0.zip)** · [发布说明](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/tag/v1.0.0) · [SHA-256](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/SHA256.txt)
+
+[English](README.en.md) · [对应源码包](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0-Source.zip) · [编译与打包](BUILD.md) · [许可](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 这是 SPT 5.0.0 的独立服务端模组。想在海关慢慢搜，又想让工厂保持快节奏，可以给它们分别设定时间和物资倍率。Boss 出现概率和额外携带物品也可分开调整。
 
@@ -9,6 +11,7 @@
 | 项目 | 默认值 | 作用范围 |
 | --- | --- | --- |
 | 对局时长 | 180 分钟 | 21 个地图条目，含昼夜、活动及变体。同步普通、联机、PvE 时限和地图显示时长 |
+| 普通 AI 停刷参数 `BotStop` | 固定 5400 秒（90 分钟） | 所有战局地图，独立于战局时长 |
 | 地面散落物资 / 固定容器物资 | 1× / 1× | 分别乘以每张图已有的倍率，默认保持原值 |
 | Boss 刷新 | 40 组地图与角色配置均为 100% | 只调整当局已有的匹配波次 |
 | TarCoin | 100% 抽取 100 枚 | 仅受支持的 Boss 本体 |
@@ -33,6 +36,7 @@
 ### config.json
 
 - Enabled 为总开关。RaidTimeMinutes 取 1–1440 的整数。全局设为 null 可保留游戏原时长。
+- 启用模组即写入 `BotStop=5400`，无需添加 JSON 字段。战局时长设为 null 或按地图调整时也保持这个值。30 分钟的战局会先结束，180 分钟的战局到第 90 分钟才达到停刷阈值。
 - LooseLootFactor 管地面物资，StaticLootFactor 管固定容器。范围 0–5，允许小数。游戏会按自身规则生成物资，2× 不保证每个容器正好多一倍，也不会单独提高某件稀有物品的权重。
 - MapOverrides 可逐图替换以上三项。省略的项继承全局。下例只需替换原文件里的空对象 `{}`，让海关改为 90 分钟、散落物资 1.5×，白天工厂改为 30 分钟、容器 2×。
 
@@ -44,13 +48,13 @@
 ~~~
 
 - BossLoot.Enabled 控制全部额外掉落。TarCoin、GPCoin、LegaMedal 各有 Enabled、Chance、MinCount 和 MaxCount。概率为 0–100，数量是 1–10000 的整数，最小值不能大于最大值。建议结合堆叠上限和可用格数填写。
-- EnableBossSpawnOverrides 控制是否读取 boss-spawns.json。只想延长时间时，关闭此项和 BossLoot.Enabled，保留两项物资倍率为 1。
+- EnableBossSpawnOverrides 控制是否读取 boss-spawns.json。希望保留原版 Boss 和物资设置时，关闭此项和 BossLoot.Enabled，保留两项物资倍率为 1。
 
 ### boss-spawns.json
 
 文件列出了支持的地图键及其可调角色。将 bigmap 下的 bossBully 改为 35，海关的对应波次就采用 35%。填 0 将对应概率设为零，填 null 保留原概率。没有列出角色的地图可保持空对象。不要把角色复制到没有对应波次的地图。
 
-本插件不更改普通 AI 停刷时间、撤离条件、组队人数、保险、任务或初始存档。延长对局不代表普通 AI 会持续刷新到结束。[测试范围](TESTING.md)
+`BotStop` 只设置停刷阈值，不保证前 90 分钟持续刷怪，也不会清除已在场的 AI。Boss 的触发条件和波次另行判定。本插件不更改撤离条件、组队人数、保险、任务或初始存档。[测试范围](TESTING.md)
 
 ## 署名与许可
 

@@ -48,23 +48,33 @@ static void Run(string[] args)
     Reject(()=>new Rules(cfg,maps,config,new() {["bigmap"]=new(){["assault"]=50}}));
     var off=new Rules(cfg with { Enabled=false },maps,config,waves);
     off.Apply();
-    Check(off.Rewards.Count==0 && off.OverrideCount==0 && maps.All(m=>m.EscapeTimeLimit==before[m.Id].EscapeTimeLimit),"Changes before validation");
+    Check(off.Rewards.Count==0 && off.OverrideCount==0 && maps.All(m=>m.EscapeTimeLimit==before[m.Id].EscapeTimeLimit && m.BotStop==before[m.Id].BotStop),"Changes before validation");
     rules.Apply();
     Check(baseline==(config.LooseLootMultiplier["bigmap"],config.StaticLootMultiplier["bigmap"]),"Default loot changed");
     foreach(var m in maps)
     {
         var old=before[m.Id];
-        Check(m.BotStop==old.BotStop && m.MaxPlayers==old.MaxPlayers,"Other rule changed");
+        Check(m.MaxPlayers==old.MaxPlayers,"Player limit changed");
+        Check(m.BotStop==(Rules.Playable(m) ? 5400 : old.BotStop),"Unexpected BotStop for "+m.Id);
         if (Rules.Playable(m))
             Check(m.EscapeTimeLimit==180 && m.EscapeTimeLimitCoop==180 && m.EscapeTimeLimitPVE==180 && m.AveragePlayTime==180,m.Id);
         else Check(m.EscapeTimeLimit==old.EscapeTimeLimit,"Non-raid changed");
     }
+    // Start with a different value, so a previous Apply cannot hide a missing assignment.
+    foreach (var m in maps.Where(Rules.Playable)) m.BotStop=1234;
     var variant=cfg with { RaidTimeMinutes=null, LooseLootFactor=2, StaticLootFactor=.5,
         MapOverrides=new(){["BigMap"]=new(77,1.5,3)}, BossLoot=cfg.BossLoot with {Enabled=false} };
     var modified=new Rules(variant,maps,config,new() {["bigmap"]=new(){["bossBully"]=0,["bossKnight"]=null,["bossPartisan"]=32.5}});
     var woods=config.LooseLootMultiplier["woods"];
     var hidden=config.StaticLootMultiplier["town"];
     modified.Apply(); modified.Apply();
+    Check(maps.All(m=>m.BotStop==(Rules.Playable(m) ? 5400 : before[m.Id].BotStop)),
+        "BotStop must stay fixed for short raids and null timers");
+    var longRaid=cfg with {RaidTimeMinutes=240,EnableBossSpawnOverrides=false};
+    var separate=paths.Select(p=>json.DeserializeFromFile<LocationBase>(p)!).ToArray();
+    new Rules(longRaid,separate,config,new()).Apply();
+    Check(separate.Where(Rules.Playable).All(m=>m.BotStop==5400 && m.EscapeTimeLimit==240),
+        "BotStop changed with long timer or disabled boss overrides");
     Check(maps.Single(m=>m.Id=="bigmap").EscapeTimeLimitPVE==77 && maps.Single(m=>m.Id=="Woods").EscapeTimeLimit==180 &&
         config.LooseLootMultiplier["bigmap"]==baseline.Item1*1.5 && config.StaticLootMultiplier["bigmap"]==baseline.Item2*3 &&
         config.LooseLootMultiplier["woods"]==woods*2 && config.StaticLootMultiplier["town"]==hidden &&
@@ -109,5 +119,5 @@ static void Run(string[] args)
     Check(Rules.Place(205,100,n=>{stacks.Add(n);return true;})==205 && stacks.SequenceEqual([100,100,5]),"Split stacks");
     Check(Rules.Place(100,100,n=>false)==0,"Full inventory");
     Check(!typeof(Metadata).Assembly.GetReferencedAssemblies().Any(x=>x.Name!.Contains("Fika")||x.Name.Contains("SpecialServer")),"Dependency");
-    Console.WriteLine($"PASS: {maps.Length} locations screened, {rules.MapCount} raids, {rules.OverrideCount} role rules, {hits} matching waves. Medals {medals}/10000. Validation, scope, slots and factors passed.");
+    Console.WriteLine($"PASS: {maps.Length} locations screened, {rules.MapCount} raids (BotStop=5400s), {rules.OverrideCount} role rules, {hits} matching waves. Medals {medals}/10000. Validation, scope, slots and factors passed.");
 }

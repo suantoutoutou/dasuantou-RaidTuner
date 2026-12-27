@@ -60,7 +60,7 @@ public sealed class Server(ISptLogger<Server> log, LocationTable table, Location
             rules.Apply();
             Active=new Runtime(rules,bots,prizes.ToArray(),Warn);
             log.Success(Tag+$"Active. Maps={rules.MapCount}, boss rules={rules.OverrideCount}, rewards={prizes.Count}.");
-            log.Info(Tag+$"Defaults: minutes={cfg.RaidTimeMinutes?.ToString() ?? "native"}, loose={cfg.LooseLootFactor}, static={cfg.StaticLootFactor}, map overrides={cfg.MapOverrides.Count}.");
+            log.Info(Tag+$"Defaults: minutes={cfg.RaidTimeMinutes?.ToString() ?? "native"}, loose={cfg.LooseLootFactor}, static={cfg.StaticLootFactor}, map overrides={cfg.MapOverrides.Count}, BotStop={Rules.BotStopSeconds}s.");
             foreach (var p in prizes)
                 log.Info(Tag+$"{p.Name} {p.Rule.Chance}% x{p.Rule.MinCount}..{p.Rule.MaxCount} (stack {p.Limit})");
         }

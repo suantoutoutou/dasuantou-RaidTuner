@@ -1,6 +1,8 @@
 # Raid Tuner 1.0.0 · SPT 5.0.0
 
-[中文说明](README.md) · [Source for this release](https://github.com/suantoutoutou/dasuantou-RaidTuner/tree/v1.0.0) · [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**[Download v1.0.0](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0.zip)** · [Release notes](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/tag/v1.0.0) · [SHA-256](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/SHA256.txt)
+
+[中文说明](README.md) · [Matching source ZIP](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0-Source.zip) · [Build instructions](BUILD.md) · [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 Set the clock and loot density for each raid map. Adjust the chance of existing boss waves and give eligible bosses additional loot. Install on the SPT server only. No Fika, client or headless installation is required for this mod.
 
@@ -9,6 +11,7 @@ Set the clock and loot density for each raid map. Adjust the chance of existing 
 | Setting | Default |
 | --- | --- |
 | Regular, co-op and PvE timers, including map display | 180 minutes across 21 location entries including variants |
+| Bot spawn cutoff (`BotStop`) | Fixed at 5400 seconds (90 minutes) on every raid map, independent of the raid timer |
 | Loose loot and static container factors | 1× each, leaving existing values intact |
 | Boss waves | 40 configured map and role pairs at 100% |
 | Extra TarCoin | 100% roll for 100 |
@@ -24,7 +27,9 @@ The preset only changes matching waves selected for a raid. Conditions such as e
 3. Start the server. With the shipped preset look for `[Suantou.RaidTuner] Active. Maps=21, boss rules=40, rewards=3.` Counts can differ for custom rules.
 4. To uninstall, stop the server and move the mod directory out of user/mods. Restart. Items already extracted and saved stay in the profile.
 
-If you use Fika, only the SPT host installs this mod. Raid Tuner skips activation when Suantou.SpecialServer is loaded, even when its configuration is disabled. Test in a separate installation. Avoid other mods that rewrite the same timers, loot, waves or bot inventories. The mod does not extend ordinary AI spawning, edit insurance or change exits, group size, starting profiles or quests.
+If you use Fika, only the SPT host installs this mod. Raid Tuner skips activation when Suantou.SpecialServer is loaded, even when its configuration is disabled. Test in a separate installation. Avoid other mods that rewrite the same timers, loot, waves or bot inventories. The mod leaves insurance, exits, group size, starting profiles and quests unchanged.
+
+Raid Tuner sets `BotStop=5400` even with a custom or null raid timer. A 30-minute raid ends before the cutoff. In a three-hour raid the cutoff is at 90 minutes. This setting does not guarantee continuous spawns, remove existing bots or force boss waves. It is built into the mod and needs no JSON field.
 
 ## Host settings
 
@@ -43,7 +48,7 @@ MapOverrides replaces individual global settings for a map. Missing or null fiel
 
 BossLoot.Enabled toggles all bonus items. TarCoin, GPCoin and LegaMedal each accept Enabled, Chance (0–100) and integer MinCount and MaxCount (1–10000, minimum no greater than maximum). Use sensible amounts for the available inventory space.
 
-EnableBossSpawnOverrides toggles boss-spawns.json. That file lists the supported map keys and roles. For example, set bigmap → bossBully to 35 for a 35% chance on matching Customs waves. Use 0 for zero chance or null for the original value. Leave empty maps empty. To change only timers, disable both boss features and keep the loot factors at 1.
+EnableBossSpawnOverrides toggles boss-spawns.json. That file lists the supported map keys and roles. For example, set bigmap → bossBully to 35 for a 35% chance on matching Customs waves. Use 0 for zero chance or null for the original value. Leave empty maps empty. To keep the original loot and boss settings, disable both boss features and keep the loot factors at 1.
 
 See [test coverage](TESTING.md) for checks and remaining in-game tests.
 
