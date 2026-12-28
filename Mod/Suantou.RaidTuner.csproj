@@ -3,7 +3,7 @@
     <OutputType>Library</OutputType>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <Authors>suantoutoutou</Authors>
-    <Description>Raid duration, loot multipliers, boss spawns and boss rewards for SPT 5.0.0</Description>
+    <Description>Raid duration, loot multipliers, boss spawns and boss rewards for SPT 5.0.x</Description>
   </PropertyGroup>
   <ItemGroup><InternalsVisibleTo Include="RaidTests" /></ItemGroup>
 </Project>

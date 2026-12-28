@@ -5,6 +5,16 @@ using SPTarkov.Server.Core.Utils.Json;
 using Suantou.RaidTuner;
 using Spawns=System.Collections.Generic.Dictionary<string,System.Collections.Generic.Dictionary<string,double?>>;
 
+// Guard against accidentally requiring only the original patch release.
+var releaseMetadata = new Suantou.RaidTuner.Metadata();
+foreach (var target in new[] { "5.0.0", "5.0.1" })
+    if (!releaseMetadata.SptVersion.IsSatisfied(new SemanticVersioning.Version(target), true))
+        throw new InvalidDataException($"Expected SPT {target} to be supported");
+foreach (var target in new[] { "4.1.7", "5.1.0" })
+    if (releaseMetadata.SptVersion.IsSatisfied(new SemanticVersioning.Version(target), true))
+        throw new InvalidDataException($"Unexpected SPT {target} compatibility");
+
+
 static void Check(bool ok,string label)
 {
     if (!ok) throw new InvalidDataException(label);

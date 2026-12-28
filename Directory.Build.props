@@ -9,7 +9,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <SptCopy Condition="'$(MSBuildProjectName)'=='RaidTests'">true</SptCopy>
     <SptCopy Condition="'$(SptCopy)'==''">false</SptCopy>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
@@ -19,6 +19,6 @@
     </Reference>
   </ItemGroup>
   <Target Name="RequireSpt" BeforeTargets="ResolveReferences" Condition="!Exists('$(SptRuntime)/SPTarkov.Server.Core.dll')">
-    <Error Text="Set -p:SptRuntime to your SPT 5.0.0 SPT_Runtime directory." />
+    <Error Text="Set -p:SptRuntime to your SPT 5.0.x SPT_Runtime directory." />
   </Target>
 </Project>

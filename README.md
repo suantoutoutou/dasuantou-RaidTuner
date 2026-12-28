@@ -1,10 +1,12 @@
-# 蒜头战局调整器 · Raid Tuner 1.0.0
+# 蒜头战局调整器 · Raid Tuner 1.0.1
 
-**[下载玩家包 v1.0.0](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0.zip)** · [发布说明](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/tag/v1.0.0) · [SHA-256](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/SHA256.txt)
+**1.0.1** 支持 SPT 5.0.0 和 5.0.1。只调整版本兼容范围，玩法和默认设置不变。请关闭服务端后替换旧 DLL，保留自定义配置。
 
-[English](README.en.md) · [对应源码包](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0-Source.zip) · [编译与打包](BUILD.md) · [许可](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+**[下载玩家包 v1.0.1](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.1/dasuantou-RaidTuner-1.0.1.zip)** · [发布说明](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/tag/v1.0.1) · [SHA-256](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.1/SHA256.txt)
 
-这是 SPT 5.0.0 的独立服务端模组。想在海关慢慢搜，又想让工厂保持快节奏，可以给它们分别设定时间和物资倍率。Boss 出现概率和额外携带物品也可分开调整。
+[English](README.en.md) · [对应源码包](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.1/dasuantou-RaidTuner-1.0.1-Source.zip) · [编译与打包](BUILD.md) · [许可](LICENSE.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+这是 SPT 5.0.x 的独立服务端模组。想在海关慢慢搜，又想让工厂保持快节奏，可以给它们分别设定时间和物资倍率。Boss 出现概率和额外携带物品也可分开调整。
 
 ## 开箱设置
 
@@ -23,7 +25,7 @@
 ## 安装与卸载
 
 1. 关闭游戏和服务器，先备份 SPT_Runtime/user/profiles 及已有配置，建议使用独立测试档。
-2. 下载玩家包 dasuantou-RaidTuner-1.0.0.zip，在含有 SPT_Runtime 的游戏根目录解压。检查 SPT_Runtime/user/mods/Suantou.RaidTuner/ 下有 Suantou.RaidTuner.dll、config.json 和 boss-spawns.json。不要把源码包装进游戏。
+2. 下载玩家包 dasuantou-RaidTuner-1.0.1.zip，在含有 SPT_Runtime 的游戏根目录解压。检查 SPT_Runtime/user/mods/Suantou.RaidTuner/ 下有 Suantou.RaidTuner.dll、config.json 和 boss-spawns.json。不要把源码包装进游戏。
 3. 启动服务器，默认配置的成功日志是 `[Suantou.RaidTuner] Active. Maps=21, boss rules=40, rewards=3.`。自定义开关或概率后计数可以不同。
 4. 卸载时停服，移走整个 Suantou.RaidTuner 文件夹，再启动。已经带出并保存的物品会留在存档中。
 

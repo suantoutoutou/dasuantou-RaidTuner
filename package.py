@@ -5,7 +5,7 @@ import hashlib, os, subprocess, sys
 
 ROOT=Path(__file__).resolve().parent
 MOD="Suantou.RaidTuner"
-BASENAME="dasuantou-RaidTuner-1.0.0"
+BASENAME="dasuantou-RaidTuner-1.0.1"
 SHARED=["README.md","README.en.md","THIRD_PARTY_NOTICES.md","LICENSE.md","TESTING.md"]
 SOURCE=SHARED+["BUILD.md",".gitignore","Directory.Build.props","NuGet.Config","package.py",
     "Mod/"+MOD+".csproj","Mod/Metadata.cs","Mod/Rules.cs","Mod/Server.cs","Mod/Hooks.cs","Defaults/config.json","Defaults/boss-spawns.json",
@@ -14,7 +14,7 @@ SOURCE=SHARED+["BUILD.md",".gitignore","Directory.Build.props","NuGet.Config","p
 def write_zip(path, files):
     with ZipFile(path,"w") as z:
         for name,content in sorted(files.items()):
-            info=ZipInfo(name, (2026,12,27,0,0,0))
+            info=ZipInfo(name, (2026,12,28,0,0,0))
             info.compress_type=ZIP_DEFLATED
             info.create_system=3
             info.external_attr=0o100644 << 16

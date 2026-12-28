@@ -1,8 +1,10 @@
-# Raid Tuner 1.0.0 · SPT 5.0.0
+# Raid Tuner 1.0.1 · SPT 5.0.x
 
-**[Download v1.0.0](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0.zip)** · [Release notes](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/tag/v1.0.0) · [SHA-256](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/SHA256.txt)
+**1.0.1** supports SPT 5.0.0 and 5.0.1. This patch changes the version check only. Stop the server and replace the old DLL. Keep any existing custom settings. Gameplay and defaults are unchanged.
 
-[中文说明](README.md) · [Matching source ZIP](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.0/dasuantou-RaidTuner-1.0.0-Source.zip) · [Build instructions](BUILD.md) · [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+**[Download v1.0.1](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.1/dasuantou-RaidTuner-1.0.1.zip)** · [Release notes](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/tag/v1.0.1) · [SHA-256](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.1/SHA256.txt)
+
+[中文说明](README.md) · [Matching source ZIP](https://github.com/suantoutoutou/dasuantou-RaidTuner/releases/download/v1.0.1/dasuantou-RaidTuner-1.0.1-Source.zip) · [Build instructions](BUILD.md) · [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 Set the clock and loot density for each raid map. Adjust the chance of existing boss waves and give eligible bosses additional loot. Install on the SPT server only. No Fika, client or headless installation is required for this mod.
 
@@ -23,7 +25,7 @@ The preset only changes matching waves selected for a raid. Conditions such as e
 ## Installation
 
 1. Stop the game and server. Back up SPT_Runtime/user/profiles and any current settings outside the installation. Use a clean test profile first.
-2. Extract dasuantou-RaidTuner-1.0.0.zip at the game root containing SPT_Runtime. Confirm that SPT_Runtime/user/mods/Suantou.RaidTuner/ contains Suantou.RaidTuner.dll, config.json and boss-spawns.json.
+2. Extract dasuantou-RaidTuner-1.0.1.zip at the game root containing SPT_Runtime. Confirm that SPT_Runtime/user/mods/Suantou.RaidTuner/ contains Suantou.RaidTuner.dll, config.json and boss-spawns.json.
 3. Start the server. With the shipped preset look for `[Suantou.RaidTuner] Active. Maps=21, boss rules=40, rewards=3.` Counts can differ for custom rules.
 4. To uninstall, stop the server and move the mod directory out of user/mods. Restart. Items already extracted and saved stay in the profile.
 
